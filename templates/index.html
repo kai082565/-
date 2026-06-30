@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鎰翔科技</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; }
+
+    body {
+      background: #03040b;
+      font-family: "Noto Serif TC", "新細明體", "PMingLiU", serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* 背景 */
+    .bg {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 150% 65% at 50% -8%, #0d1228 0%, transparent 58%),
+        radial-gradient(ellipse 55% 30% at 12% 22%, #080a16 0%, transparent 48%),
+        linear-gradient(168deg, #040610 0%, #06091a 22%, #05070d 55%, #020306 100%);
+    }
+
+    /* 山脈容器 */
+    .mountains-wrap {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 64%;
+      z-index: 2;
+    }
+    .mountains-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 雲霧 */
+    @keyframes d1 {
+      0%, 100% { transform: translateX(0); opacity: 0.62; }
+      50%       { transform: translateX(3.5%); opacity: 1; }
+    }
+    @keyframes d2 {
+      0%, 100% { transform: translateX(0); opacity: 0.44; }
+      50%       { transform: translateX(-3%); opacity: 0.75; }
+    }
+    @keyframes d3 {
+      0%, 100% { transform: translateX(0); opacity: 0.30; }
+      50%       { transform: translateX(4.5%); opacity: 0.55; }
+    }
+
+    .mist {
+      position: fixed;
+      left: -20%; right: -20%;
+      z-index: 4;
+      pointer-events: none;
+      border-radius: 50%;
+    }
+    .m1 {
+      bottom: 46%; height: 80px;
+      background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(188,205,232,0.11) 0%, transparent 100%);
+      animation: d1 10s ease-in-out infinite;
+    }
+    .m2 {
+      bottom: 39%; height: 65px;
+      background: radial-gradient(ellipse 60% 50% at 44% 50%, rgba(172,192,224,0.08) 0%, transparent 100%);
+      animation: d2 13s ease-in-out infinite;
+    }
+    .m3 {
+      bottom: 32%; height: 50px;
+      background: radial-gradient(ellipse 70% 50% at 56% 50%, rgba(158,180,215,0.06) 0%, transparent 100%);
+      animation: d3 18s ease-in-out infinite;
+    }
+
+    /* 主內容 */
+    .content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      margin-bottom: 20vh;
+    }
+
+    /* 印章 */
+    .seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      margin-bottom: 18px;
+      background: linear-gradient(150deg, #9e1c1c 0%, #6b0e0e 100%);
+      border: 1.5px solid #b82222;
+      color: #f5e6c8;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.55;
+      box-shadow:
+        0 0 0 1px rgba(184,34,34,0.28),
+        0 0 0 4px rgba(184,34,34,0.07),
+        0 5px 22px rgba(110,14,14,0.7),
+        inset 0 1px 0 rgba(255,190,170,0.18);
+    }
+
+    /* 公司名稱：穩定金色，不用 clip */
+    .company-name {
+      color: #d4aa50;
+      font-size: clamp(44px, 12vw, 76px);
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      line-height: 1;
+      margin-bottom: 16px;
+      text-shadow:
+        0 0 40px rgba(201,168,76,0.45),
+        0 0 80px rgba(201,168,76,0.20),
+        0 2px 8px rgba(0,0,0,0.95);
+    }
+
+    /* 分隔線 */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      max-width: 310px;
+      margin-bottom: 11px;
+    }
+    .d-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(201,168,76,0.5), rgba(201,168,76,0.92), rgba(201,168,76,0.5), transparent);
+    }
+    .d-gem { display: flex; align-items: center; gap: 4px; }
+    .d-sm {
+      width: 4px; height: 4px;
+      background: #c9a84c;
+      transform: rotate(45deg);
+      box-shadow: 0 0 5px rgba(201,168,76,0.55);
+    }
+    .d-lg {
+      width: 6px; height: 6px;
+      background: #d4b55a;
+      transform: rotate(45deg);
+      box-shadow: 0 0 9px rgba(201,168,76,0.8);
+    }
+
+    .subtitle {
+      color: rgba(201,168,76,0.82);
+      font-size: 13px;
+      letter-spacing: 0.28em;
+      margin-bottom: 40px;
+    }
+
+    /* ── 按鈕區 ── */
+    .btn-wrap {
+      position: relative;
+    }
+
+    /* 光暈 */
+    .btn-aura {
+      position: absolute;
+      top: -28px; left: -28px; right: -28px; bottom: -28px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 68%);
+    }
+
+    /* 旋轉虛線外環（穩定寫法） */
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .spin-ring {
+      position: absolute;
+      top: -16px; left: -16px; right: -16px; bottom: -16px;
+      border-radius: 50%;
+      border: 1px dashed rgba(201,168,76,0.45);
+      animation: spin 30s linear infinite;
+      pointer-events: none;
+    }
+
+    /* 按鈕本體 */
+    .trigger-btn {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease;
+    }
+    .trigger-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .trigger-btn:active:not(:disabled) { transform: scale(0.94); }
+
+    /* 外環 */
+    .r-outer {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(201,168,76,0.85);
+      box-shadow:
+        0 0 32px rgba(201,168,76,0.12),
+        0 0 0 5px rgba(201,168,76,0.04),
+        inset 0 0 40px rgba(0,0,0,0.55);
+      transition: box-shadow 0.18s, border-color 0.18s;
+      pointer-events: none;
+    }
+
+    /* 中環 */
+    .r-mid {
+      position: absolute;
+      top: 11px; left: 11px; right: 11px; bottom: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.24);
+      transition: border-color 0.18s;
+      pointer-events: none;
+    }
+
+    /* 內圓 */
+    .r-inner {
+      position: absolute;
+      top: 20px; left: 20px; right: 20px; bottom: 20px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 36% 30%, rgba(201,168,76,0.08) 0%, transparent 48%),
+        rgba(3,4,11,0.88);
+      border: 1px solid rgba(201,168,76,0.14);
+      pointer-events: none;
+      transition: background 0.18s;
+    }
+
+    /* 文字 */
+    .btn-text {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .btn-kanji {
+      color: #efe7cf;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      line-height: 1;
+      text-shadow: 0 0 20px rgba(201,168,76,0.5), 0 1px 5px rgba(0,0,0,0.85);
+      transition: text-shadow 0.18s;
+    }
+    .btn-en {
+      color: rgba(201,168,76,0.52);
+      font-size: 8.5px;
+      letter-spacing: 0.32em;
+      transition: color 0.18s;
+    }
+
+    /* Active 特效 */
+    .trigger-btn:active:not(:disabled) .r-outer {
+      box-shadow:
+        0 0 70px rgba(201,168,76,0.6),
+        0 0 0 5px rgba(201,168,76,0.1),
+        inset 0 0 20px rgba(201,168,76,0.06);
+      border-color: rgba(201,168,76,1);
+    }
+    .trigger-btn:active:not(:disabled) .r-mid {
+      border-color: rgba(201,168,76,0.55);
+    }
+    .trigger-btn:active:not(:disabled) .r-inner {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(201,168,76,0.15) 0%, transparent 60%),
+        rgba(3,4,11,0.72);
+    }
+    .trigger-btn:active:not(:disabled) .btn-kanji {
+      text-shadow: 0 0 35px rgba(201,168,76,0.95), 0 0 12px rgba(201,168,76,0.45);
+    }
+    .trigger-btn:active:not(:disabled) .btn-en {
+      color: rgba(201,168,76,0.85);
+    }
+
+    /* 漣漪 */
+    @keyframes rpl {
+      0%   { transform: scale(1); opacity: 0.55; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    .ripple {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.65);
+      animation: rpl 0.65s ease-out forwards;
+      pointer-events: none;
+    }
+
+    #status {
+      margin-top: 24px;
+      min-height: 16px;
+      color: rgba(201,168,76,0.78);
+      font-size: 12px;
+      letter-spacing: 0.22em;
+    }
+    .footer {
+      margin-top: 10px;
+      color: rgba(201,168,76,0.18);
+      font-size: 9px;
+      letter-spacing: 0.5em;
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<!-- 星點 + 水墨暈染 -->
+<svg style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="ib1" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="ib2" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+  </defs>
+  <!-- 水墨暈染 -->
+  <ellipse cx="22%" cy="18%" rx="14%" ry="4.5%" fill="#0d1128" filter="url(#ib2)" opacity="0.75"/>
+  <ellipse cx="72%" cy="12%" rx="11%" ry="3.5%" fill="#0b0e22" filter="url(#ib2)" opacity="0.65"/>
+  <ellipse cx="50%" cy="26%" rx="20%" ry="3%"   fill="#090d1e" filter="url(#ib2)" opacity="0.55"/>
+  <ellipse cx="35%" cy="8%"  rx="8%"  ry="2.5%" fill="#0e1228" filter="url(#ib1)" opacity="0.50"/>
+  <!-- 星點 -->
+  <circle cx="8%"  cy="11%" r="1.1"  fill="rgba(255,252,215,0.63)"/>
+  <circle cx="21%" cy="6%"  r="0.85" fill="rgba(255,252,215,0.45)"/>
+  <circle cx="37%" cy="17%" r="1.2"  fill="rgba(255,252,215,0.55)"/>
+  <circle cx="53%" cy="7%"  r="0.9"  fill="rgba(255,252,215,0.38)"/>
+  <circle cx="66%" cy="14%" r="1.4"  fill="rgba(255,252,215,0.62)"/>
+  <circle cx="81%" cy="7%"  r="0.95" fill="rgba(255,252,215,0.42)"/>
+  <circle cx="13%" cy="27%" r="0.8"  fill="rgba(255,252,215,0.30)"/>
+  <circle cx="58%" cy="3%"  r="1.0"  fill="rgba(255,252,215,0.52)"/>
+  <circle cx="91%" cy="21%" r="1.0"  fill="rgba(255,252,215,0.40)"/>
+  <circle cx="43%" cy="2%"  r="0.85" fill="rgba(255,252,215,0.60)"/>
+  <circle cx="75%" cy="29%" r="0.75" fill="rgba(255,252,215,0.28)"/>
+  <circle cx="3%"  cy="19%" r="1.0"  fill="rgba(255,252,215,0.46)"/>
+  <circle cx="29%" cy="10%" r="0.7"  fill="rgba(255,252,215,0.32)"/>
+  <circle cx="96%" cy="9%"  r="0.9"  fill="rgba(255,252,215,0.36)"/>
+</svg>
+
+<!-- 山脈（水墨 filter） -->
+<div class="mountains-wrap">
+  <svg viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="mf1" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.018 0.028" numOctaves="3" seed="7"/>
+        <feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="mf2" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.022 0.035" numOctaves="2" seed="3"/>
+        <feDisplacementMap in="SourceGraphic" scale="3"/>
+      </filter>
+    </defs>
+
+    <!-- 最遠山 -->
+    <path filter="url(#mf1)" fill="#1c2036" opacity="0.60"
+      d="M0,500 L0,295 C70,276 138,258 215,270 C278,245 348,224 428,237
+         C492,212 566,193 642,206 C708,180 786,162 862,177
+         C928,151 1008,136 1082,150 C1148,124 1228,112 1302,126
+         C1358,108 1408,100 1440,107 L1440,500 Z"/>
+
+    <!-- 遠山 -->
+    <path filter="url(#mf1)" fill="#161828" opacity="0.82"
+      d="M0,500 L0,340 C52,322 105,304 165,316 C215,292 272,268 342,282
+         C395,255 462,234 532,248 C586,220 652,202 720,216
+         C775,189 848,172 918,186 C972,160 1048,145 1118,160
+         C1170,135 1242,122 1312,136 C1362,115 1408,106 1440,113
+         L1440,500 Z"/>
+
+    <!-- 中山 -->
+    <path filter="url(#mf2)" fill="#0e1018" opacity="0.90"
+      d="M0,500 L0,392 C40,375 78,358 122,370 C165,348 212,325 268,340
+         C312,312 372,288 438,305 C484,276 548,255 615,272
+         C662,244 732,225 798,242 C846,215 920,197 985,214
+         C1032,186 1108,170 1172,187 C1218,162 1292,148 1355,165
+         C1395,148 1424,140 1440,146 L1440,500 Z"/>
+
+    <!-- 近山 -->
+    <path filter="url(#mf2)" fill="#080810" opacity="1"
+      d="M0,500 L0,448 C36,432 70,418 112,432 C152,412 196,394 250,410
+         C292,386 348,365 408,382 C450,356 510,336 572,354
+         C616,328 680,310 742,328 C786,302 852,284 915,302
+         C958,278 1028,260 1090,278 C1132,254 1202,238 1265,256
+         C1305,236 1368,224 1418,240 C1432,232 1438,228 1440,230
+         L1440,500 Z"/>
+
+    <!-- 前景 -->
+    <path fill="#030408" opacity="1"
+      d="M0,500 L0,485 C160,474 360,468 540,476 C720,462 920,458 1120,469
+         C1260,461 1380,456 1440,462 L1440,500 Z"/>
+  </svg>
+</div>
+
+<!-- 霧 -->
+<div class="mist m1"></div>
+<div class="mist m2"></div>
+<div class="mist m3"></div>
+
+<!-- 主內容 -->
+<div class="content">
+  <div class="seal">鎰翔<br>科技</div>
+  <div class="company-name">鎰翔科技</div>
+  <div class="divider">
+    <div class="d-line"></div>
+    <div class="d-gem">
+      <div class="d-sm"></div>
+      <div class="d-lg"></div>
+      <div class="d-sm"></div>
+    </div>
+    <div class="d-line"></div>
+  </div>
+  <div class="subtitle">科技如詩・為你譜寫</div>
+
+  <div class="btn-wrap">
+    <div class="btn-aura"></div>
+    <div class="spin-ring"></div>
+    <button class="trigger-btn" id="trigger-btn" onclick="triggerGate()">
+      <div class="r-outer"></div>
+      <div class="r-mid"></div>
+      <div class="r-inner"></div>
+      <div class="btn-text">
+        <span class="btn-kanji">啟門</span>
+        <span class="btn-en">OPEN · GATE</span>
+      </div>
+    </button>
+  </div>
+
+  <div id="status"></div>
+  <div class="footer">鎰翔科技・智能門控系統</div>
+</div>
+
+<script>
+  async function triggerGate() {
+    var btn = document.getElementById("trigger-btn");
+    var status = document.getElementById("status");
+    btn.disabled = true;
+    status.textContent = "訊號傳送中⋯";
+    var r = document.createElement("div");
+    r.className = "ripple";
+    btn.appendChild(r);
+    setTimeout(function() { r.parentNode && r.parentNode.removeChild(r); }, 700);
+    try {
+      var res = await fetch("/trigger", { method: "POST" });
+      var data = await res.json();
+      status.textContent = data.message;
+    } catch(e) {
+      status.textContent = "連線失敗，請確認是否在同一個 WiFi";
+    }
+    setTimeout(function() { btn.disabled = false; status.textContent = ""; }, 3000);
+  }
+</script>
+</body>
+</html>
